@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>极简论坛</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 背景动效粒子 -->
+    <canvas id="bgCanvas"></canvas>
+
+    <!-- 导航栏 -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-brand">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                    <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2"/>
+                    <circle cx="16" cy="12" r="4" fill="currentColor"/>
+                    <path d="M8 26c0-4.418 3.582-8 8-8s8 3.582 8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <span>极简论坛</span>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="#" class="nav-link active" data-page="home">首页</a>
+            <a href="#" class="nav-link" data-page="explore">探索</a>
+            <a href="#" class="nav-link" data-page="about">关于</a>
+        </div>
+        <div class="nav-auth">
+            <button class="btn btn-ghost" id="loginBtn">登录</button>
+            <button class="btn btn-primary" id="registerBtn">注册</button>
+            <div class="user-menu hidden" id="userMenu">
+                <div class="user-avatar" id="userAvatar"></div>
+                <div class="dropdown" id="userDropdown">
+                    <a href="#" data-page="profile">个人中心</a>
+                    <a href="#" data-page="settings">设置</a>
+                    <a href="#" id="logoutBtn">退出登录</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 页面容器 -->
+    <main class="main-container">
+        <!-- 首页 -->
+        <section class="page active" id="page-home">
+            <div class="hero">
+                <h1 class="hero-title">
+                    <span class="gradient-text">分享思想</span>
+                    <br>连接世界
+                </h1>
+                <p class="hero-subtitle">一个简约、纯粹的交流空间</p>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number" data-count="12847">0</span>
+                        <span class="stat-label">用户</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-count="56231">0</span>
+                        <span class="stat-label">帖子</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-count="3892">0</span>
+                        <span class="stat-label">今日活跃</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="forum-content">
+                <div class="forum-header">
+                    <h2 class="section-title">最新讨论</h2>
+                    <div class="forum-actions">
+                        <div class="filter-tabs">
+                            <button class="filter-tab active" data-filter="all">全部</button>
+                            <button class="filter-tab" data-filter="hot">热门</button>
+                            <button class="filter-tab" data-filter="tech">技术</button>
+                            <button class="filter-tab" data-filter="life">生活</button>
+                            <button class="filter-tab" data-filter="creative">创意</button>
+                        </div>
+                        <button class="btn btn-primary" id="newPostBtn">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                            发布新帖
+                        </button>
+                    </div>
+                </div>
+
+                <div class="posts-list" id="postsList">
+                    <!-- 帖子将通过JS动态生成 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 登录页面 -->
+        <section class="page auth-page" id="page-login">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <div class="auth-header">
+                        <h2>欢迎回来</h2>
+                        <p>登录你的账户继续</p>
+                    </div>
+                    <form class="auth-form" id="loginForm">
+                        <div class="form-group">
+                            <label>邮箱</label>
+                            <div class="input-wrapper">
+                                <svg class="input-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <path d="M2.5 5.833l6.614 4.41a2.5 2.5 0 002.772 0l6.614-4.41M3.333 15.833h13.334A1.666 1.666 0 0018.333 14.167V5.833A1.666 1.666 0 0016.667 4.167H3.333A1.666 1.666 0 001.667 5.833v8.334a1.666 1.666 0 001.666 1.666z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <input type="email" placeholder="请输入邮箱地址" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>密码</label>
+                            <div class="input-wrapper">
+                                <svg class="input-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <path d="M15.833 9.167H4.167C3.247 9.167 2.5 9.913 2.5 10.833v5.834c0 .92.746 1.666 1.667 1.666h11.666c.92 0 1.667-.746 1.667-1.666V10.833c0-.92-.746-1.666-1.667-1.666zM5.833 9.167V5.833a4.167 4.167 0 018.334 0v3.334" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <input type="password" placeholder="请输入密码" required>
+                                <button type="button" class="toggle-password">
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                        <path d="M2.5 10s2.5-5.833 7.5-5.833S17.5 10 17.5 10s-2.5 5.833-7.5 5.833S2.5 10 2.5 10z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <circle cx="10" cy="10" r="2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-options">
+                            <label class="checkbox">
+                                <input type="checkbox">
+                                <span class="checkmark"></span>
+                                <span class="checkbox-label">记住我</span>
+                            </label>
+                            <a href="#" class="forgot-link">忘记密码？</a>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">
+                            <span class="btn-text">登录</span>
+                            <span class="btn-loader"></span>
+                        </button>
+                    </form>
+                    <div class="auth-divider">
+                        <span>或使用以下方式登录</span>
+                    </div>
+                    <div class="social-login">
+                        <button class="social-btn">
+                            <svg width="20" height="20" viewBox="0 0 20 20">
+                                <path fill="currentColor" d="M10 0C4.477 0 0 4.477 0 10c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V19c0 .27.16.59.67.5C17.14 18.16 20 14.42 20 10A10 10 0 0010 0z"/>
+                            </svg>
+                        </button>
+                        <button class="social-btn">
+                            <svg width="20" height="20" viewBox="0 0 20 20">
+                                <path fill="currentColor" d="M10 0C4.48 0 0 4.48 0 10s4.48 10 10 10 10-4.48 10-10S15.52 0 10 0zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 注册页面 -->
+        <section class="page auth-page" id="page-register">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <div class="auth-header">
+                        <h2>创建账户</h2>
+                        <p>加入我们，开始你的交流之旅</p>
+                    </div>
+                    <form class="auth-form" id="registerForm">
+                        <div class="form-group">
+                            <label>用户名</label>
+                            <div class="input-wrapper">
+                                <svg class="input-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <path d="M16.667 17.5v-1.667a3.333 3.333 0 00-3.334-3.333H6.667a3.333 3.333 0 00-3.333 3.333V17.5M10 9.167A3.333 3.333 0 1010 2.5a3.333 3.333 0 000 6.667z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <input type="text" placeholder="请输入用户名" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>邮箱</label>
+                            <div class="input-wrapper">
+                                <svg class="input-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <path d="M2.5 5.833l6.614 4.41a2.5 2.5 0 002.772 0l6.614-4.41M3.333 15.833h13.334A1.666 1.666 0 0018.333 14.167V5.833A1.666 1.666 0 0016.667 4.167H3.333A1.666 1.666 0 001.667 5.833v8.334a1.666 1.666 0 001.666 1.666z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <input type="email" placeholder="请输入邮箱地址" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>密码</label>
+                            <div class="input-wrapper">
+                                <svg class="input-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <path d="M15.833 9.167H4.167C3.247 9.167 2.5 9.913 2.5 10.833v5.834c0 .92.746 1.666 1.667 1.666h11.666c.92 0 1.667-.746 1.667-1.666V10.833c0-.92-.746-1.666-1.667-1.666zM5.833 9.167V5.833a4.167 4.167 0 018.334 0v3.334" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <input type="password" placeholder="请输入密码（至少6位）" required minlength="6">
+                                <button type="button" class="toggle-password">
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                        <path d="M2.5 10s2.5-5.833 7.5-5.833S17.5 10 17.5 10s-2.5 5.833-7.5 5.833S2.5 10 2.5 10z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <circle cx="10" cy="10" r="2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>确认密码</label>
+                            <div class="input-wrapper">
+                                <svg class="input-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <path d="M15.833 9.167H4.167C3.247 9.167 2.5 9.913 2.5 10.833v5.834c0 .92.746 1.666 1.667 1.666h11.666c.92 0 1.667-.746 1.667-1.666V10.833c0-.92-.746-1.666-1.667-1.666zM5.833 9.167V5.833a4.167 4.167 0 018.334 0v3.334" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <input type="password" placeholder="请再次输入密码" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="checkbox">
+                                <input type="checkbox" required>
+                                <span class="checkmark"></span>
+                                <span class="checkbox-label">我同意<a href="#">服务条款</a>和<a href="#">隐私政策</a></span>
+                            </label>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">
+                            <span class="btn-text">注册</span>
+                            <span class="btn-loader"></span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- 帖子详情页 -->
+        <section class="page" id="page-post">
+            <div class="post-detail" id="postDetail">
+                <!-- 动态生成 -->
+            </div>
+        </section>
+
+        <!-- 个人中心 -->
+        <section class="page" id="page-profile">
+            <div class="profile-container" id="profileContent">
+                <!-- 动态生成 -->
+            </div>
+        </section>
+
+        <!-- 发布新帖 -->
+        <section class="page" id="page-new-post">
+            <div class="new-post-container">
+                <div class="new-post-card">
+                    <div class="new-post-header">
+                        <h2>发布新帖</h2>
+                        <button class="btn-close" id="closeNewPost">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <form class="new-post-form" id="newPostForm">
+                        <div class="form-group">
+                            <label>标题</label>
+                            <input type="text" placeholder="请输入标题..." required maxlength="100">
+                        </div>
+                        <div class="form-group">
+                            <label>分类</label>
+                            <div class="category-select">
+                                <button type="button" class="category-option active" data-category="tech">技术</button>
+                                <button type="button" class="category-option" data-category="life">生活</button>
+                                <button type="button" class="category-option" data-category="creative">创意</button>
+                                <button type="button" class="category-option" data-category="other">其他</button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>内容</label>
+                            <textarea placeholder="分享你的想法..." required rows="10"></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-ghost" id="cancelNewPost">取消</button>
+                            <button type="submit" class="btn btn-primary">发布</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Toast 通知 -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
